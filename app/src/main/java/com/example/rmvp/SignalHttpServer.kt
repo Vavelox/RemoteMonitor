@@ -39,9 +39,7 @@ class SignalHttpServer(
             }
 
             override fun onMessage(message: WebSocketFrame) {
-                if (message.isText) {
-                    try {
-                        onSignal(JSONObject(message.textPayload))
+                if (message.type == NanoWSD.WebSocketFrame.Type.Text) onSignal(JSONObject(message.textPayload))
                     } catch (e: Exception) {
                         e.printStackTrace()
                     }

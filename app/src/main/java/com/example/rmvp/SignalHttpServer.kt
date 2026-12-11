@@ -24,7 +24,7 @@ class SignalHttpServer(
         return object : WebSocket(handshake) {
             override fun onOpen() {
                 try {
-                    ws?.close(WebSocketFrame.CloseCode.NormalClosing, "replaced", false)
+                    ws?.close(WebSocketFrame.CloseCode.NORMAL_CLOSURE, "replaced", false)
                 } catch (_: Exception) {}
                 ws = this
                 onClientConnected()
@@ -39,7 +39,7 @@ class SignalHttpServer(
             }
 
             override fun onMessage(message: WebSocketFrame) {
-                if (message.type == NanoWSD.WebSocketFrame.Type.Text) {
+                if (message.isText) {
                     try {
                         onSignal(JSONObject(message.textPayload))
                     } catch (e: Exception) {

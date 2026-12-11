@@ -11,7 +11,6 @@ import org.webrtc.*
 class ScreenCapturer(
     private val ctx: Context,
     private val projection: MediaProjection,
-    private val eglCtx: EglBase.Context,
     private val w: Int,
     private val h: Int,
 ) : VideoCapturer {
@@ -28,7 +27,7 @@ class ScreenCapturer(
         display = projection.createVirtualDisplay(
             "screen", w, h, ctx.resources.displayMetrics.densityDpi,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
-            helper?.surfaceTexture?.surface, null, handler
+            helper?.surfaceTexture, null, handler
         )
     }
 

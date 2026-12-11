@@ -54,7 +54,14 @@ class WebRtcClient(private val ctx: Context) {
 
             val sc = ScreenCapturer(ctx, projection, capW, capH)
             capturer = sc
-            sc.initialize(helper, ctx, vs.capturerObserver)
+            // Исправленная строка инициализации (добавлен ctx)
+            sc.initialize(helper, ctx, object : CapturerObserver {
+                override fun onCapturerStarted(success: Boolean) {}
+                override fun onCapturerStopped() {}
+                override fun onFrameCaptured(frame: VideoFrame?) {
+                    vs.capturerObserver.onFrameCaptured(frame)
+                }
+            })
             sc.startCapture(capW, capH, 30)
 
             videoTrack = factory!!.createVideoTrack("screen", vs)

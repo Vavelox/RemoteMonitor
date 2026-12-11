@@ -19,7 +19,7 @@ class ScreenCapturer(
     private var display: VirtualDisplay? = null
     private val handler = Handler(Looper.getMainLooper())
 
-    override fun initialize(sh: SurfaceTextureHelper, obs: CapturerObserver) {
+    override fun initialize(sh: SurfaceTextureHelper, context: Context, obs: CapturerObserver) {
         helper = sh
         obs.onCapturerStarted(true)
     }
@@ -28,7 +28,7 @@ class ScreenCapturer(
         display = projection.createVirtualDisplay(
             "screen", w, h, ctx.resources.displayMetrics.densityDpi,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
-            helper!!.surface, null, handler
+            helper?.surfaceTexture?.surface, null, handler
         )
     }
 

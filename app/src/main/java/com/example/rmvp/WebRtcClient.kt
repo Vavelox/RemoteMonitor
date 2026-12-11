@@ -52,16 +52,10 @@ class WebRtcClient(private val ctx: Context) {
             val helper = SurfaceTextureHelper.create("cap", egl.eglBaseContext)
             surfaceHelper = helper
 
+            // Создаем ScreenCapturer БЕЗ EglBase.Context (как в нашем исправленном файле)
             val sc = ScreenCapturer(ctx, projection, capW, capH)
             capturer = sc
-            // Исправленная строка инициализации (добавлен ctx)
-            sc.initialize(helper, ctx, object : CapturerObserver {
-                override fun onCapturerStarted(success: Boolean) {}
-                override fun onCapturerStopped() {}
-                override fun onFrameCaptured(frame: VideoFrame?) {
-                    vs.capturerObserver.onFrameCaptured(frame)
-                }
-            })
+            sc.initialize(helper, ctx, vs.capturerObserver)
             sc.startCapture(capW, capH, 30)
 
             videoTrack = factory!!.createVideoTrack("screen", vs)
